@@ -10,6 +10,9 @@
 [sub_resource type="Environment" id="Environment_w1hta"]
 background_energy_multiplier = 2.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_e722s"]
+size = Vector3(500, 100, 500)
+
 [node name="WorldMap" type="Node3D" unique_id=1536934542]
 script = ExtResource("1_hbsyx")
 
@@ -269,3 +272,16 @@ transform = Transform3D(0.01839286, 0, 3.2068832, 0, 3.2069361, 0, -3.2068832, 0
 
 [node name="cube_mesh3" parent="Paths/row11" unique_id=355892647 instance=ExtResource("6_1u1jw")]
 transform = Transform3D(0.01839286, 0, 3.2068832, 0, 3.2069361, 0, -3.2068832, 0, 0.01839286, 3.2069092, 0, -0.026950836)
+
+[node name="Wind" type="Area3D" parent="." unique_id=698389302]
+collision_layer = 8
+collision_mask = 8
+input_ray_pickable = false
+wind_force_magnitude = 50.0
+wind_source_path = NodePath("Marker3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wind" unique_id=398069550]
+shape = SubResource("BoxShape3D_e722s")
+
+[node name="Marker3D" type="Marker3D" parent="Wind" unique_id=1502974604]
+transform = Transform3D(-0.5, 0, 0.8660253, 0, 1, 0, -0.8660253, 0, -0.5, -2, 0, 0)
