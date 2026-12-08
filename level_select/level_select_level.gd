@@ -14,7 +14,6 @@ class_name LevelSelectLevel
 @onready var check: Sprite3D = $RewardIcons/Check
 @onready var ace: Sprite3D = $RewardIcons/Ace
 @onready var full_clear: Label3D = $RewardIcons/FullClear
-@onready var flag: Node3D = $Flag
 
 
 signal was_hovered(body: LevelSelectLevel)
@@ -23,7 +22,6 @@ signal was_hovered(body: LevelSelectLevel)
 func _ready() -> void:
 	level_name.text = str(group) + "-" + str(level)
 	check.visible = Storage.get_level_reward(group, level, 1)
-	flag.visible = Storage.get_level_reward(group, level, 1)
 	ace.visible = Storage.get_level_reward(group, level, 2)
 	full_clear.visible = Storage.get_level_reward(group, level, 3)
 
