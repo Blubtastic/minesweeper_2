@@ -27,7 +27,7 @@ transform = Transform3D(0.9988295, -0.0018545385, -0.048335254, -0.043642193, 0.
 environment = SubResource("Environment_w1hta")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=970838691]
-transform = Transform3D(0.5704546, 0.057664804, -0.8193022, 0.66242015, 0.5574423, 0.5004572, 0.48557243, -0.8282107, 0.27979726, 0, 35.314022, 0)
+transform = Transform3D(0.5704547, 0.05766486, -0.81930226, 0.6624204, 0.5574424, 0.5004572, 0.48557255, -0.82821065, 0.27979723, 0, 35.314022, 0)
 light_color = Color(1, 0.99215686, 0.9411765, 1)
 light_energy = 0.75
 shadow_enabled = true
@@ -76,20 +76,20 @@ up = NodePath("../SelectLevel1_1")
 down = NodePath("../SelectLevel2_2")
 
 [node name="SelectLevel2_2" parent="Levels" unique_id=1926034771 node_paths=PackedStringArray("left", "up") instance=ExtResource("4_iph2q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.400633, -1.1524391, 77.21344)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3832474, -1.1524391, 77.478294)
 level = 3
 left = NodePath("../SelectLevel2_3")
 up = NodePath("../SelectLevel2_1")
 
 [node name="SelectLevel2_3" parent="Levels" unique_id=494398221 node_paths=PackedStringArray("left", "right", "up") instance=ExtResource("4_iph2q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.076794, -1.0635271, 63.620262)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.161366, -1.0635271, 71.66558)
 level = 4
 left = NodePath("../SelectLevel2_4")
 right = NodePath("../SelectLevel2_2")
 up = NodePath("../SelectLevel2_4")
 
 [node name="SelectLevel2_4" parent="Levels" unique_id=42818395 node_paths=PackedStringArray("right") instance=ExtResource("4_iph2q")]
-transform = Transform3D(0.9778415, 0, 0.20934671, 0, 1, 0, -0.20934671, 0, 0.9778415, -82.47352, -1.1576653, 30.750437)
+transform = Transform3D(0.9778415, 0, 0.20934671, 0, 1, 0, -0.20934671, 0, 0.9778415, -71.83789, -1.1576653, 31.200563)
 level = 5
 right = NodePath("../SelectLevel2_3")
 
@@ -129,7 +129,7 @@ offset_top = -169.0
 offset_right = 374.0
 offset_bottom = -71.0
 grow_vertical = 0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/shadow_outline_size = 3
