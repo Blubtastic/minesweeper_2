@@ -48,6 +48,20 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.39215687)
 
+[node name="CurrentLevelLabel" type="Label" parent="." unique_id=2042903170]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -143.5
+offset_top = 204.0
+offset_right = 143.5
+offset_bottom = 314.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "Level 1"
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2015573700]
 layout_mode = 1
 anchors_preset = 8
@@ -61,32 +75,13 @@ offset_right = 61.0
 offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=55439231]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Resume" parent="VBoxContainer/VBoxContainer" unique_id=268735320 instance=ExtResource("2_57ghe")]
-layout_mode = 2
-new_text = "RESUME"
-
-[node name="Restart" parent="VBoxContainer/VBoxContainer" unique_id=1000945883 instance=ExtResource("2_57ghe")]
-layout_mode = 2
-new_text = "RESTART"
-
-[node name="WorldMap" parent="VBoxContainer/VBoxContainer" unique_id=423042115 instance=ExtResource("2_57ghe")]
-layout_mode = 2
-new_text = "WORLD MAP"
-
-[node name="MainMenu" parent="VBoxContainer/VBoxContainer" unique_id=12796100 instance=ExtResource("2_57ghe")]
-layout_mode = 2
-new_text = "MAIN MENU"
+theme_override_constants/separation = 54
 
 [node name="IconMargin" type="MarginContainer" parent="VBoxContainer" unique_id=130139581]
 layout_mode = 2
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_bottom = 32
+metadata/_edit_group_ = true
 
 [node name="Backgrounds" type="PanelContainer" parent="VBoxContainer/IconMargin" unique_id=1955548709]
 custom_minimum_size = Vector2(250, -1)
@@ -210,21 +205,29 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CurrentLevelLabel" type="Label" parent="." unique_id=2042903170]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -143.5
-offset_top = 121.0
-offset_right = 143.5
-offset_bottom = 219.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 80
-text = "Level 1"
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=55439231]
+layout_mode = 2
+theme_override_constants/separation = 12
+metadata/_edit_group_ = true
+
+[node name="Resume" parent="VBoxContainer/VBoxContainer" unique_id=268735320 instance=ExtResource("2_57ghe")]
+layout_mode = 2
+new_text = "RESUME"
+
+[node name="Restart" parent="VBoxContainer/VBoxContainer" unique_id=1000945883 instance=ExtResource("2_57ghe")]
+layout_mode = 2
+new_text = "RESTART"
+
+[node name="WorldMap" parent="VBoxContainer/VBoxContainer" unique_id=423042115 instance=ExtResource("2_57ghe")]
+layout_mode = 2
+new_text = "WORLD MAP"
+
+[node name="MainMenu" parent="VBoxContainer/VBoxContainer" unique_id=12796100 instance=ExtResource("2_57ghe")]
+layout_mode = 2
+new_text = "MAIN MENU"
 
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="VBoxContainer/VBoxContainer/WorldMap" to="." method="_on_world_map_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/WorldMap" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/WorldMap" to="." method="_on_world_map_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
