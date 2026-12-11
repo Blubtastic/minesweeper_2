@@ -64,6 +64,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46428013, 7.4165163)
 
 [node name="Check" type="Sprite3D" parent="RewardIcons" unique_id=34034786]
 transform = Transform3D(2.2373927, 0, 0, 0, -9.7799536e-08, 2.2373927, 0, -2.2373927, -9.7799536e-08, -3.9055216, 0, -2.1463141)
+double_sided = false
+texture_filter = 0
 texture = ExtResource("3_ahdlk")
 metadata/_edit_group_ = true
 
@@ -73,6 +75,8 @@ texture = SubResource("GradientTexture2D_m6yq8")
 
 [node name="Ace" type="Sprite3D" parent="RewardIcons" unique_id=861217895]
 transform = Transform3D(2.2373927, 0, 0, 0, -9.7799536e-08, 2.2373927, 0, -2.2373927, -9.7799536e-08, 0, 0, -0.975194)
+double_sided = false
+texture_filter = 0
 texture = ExtResource("4_m6yq8")
 metadata/_edit_group_ = true
 
@@ -84,8 +88,8 @@ texture = SubResource("GradientTexture2D_m6yq8")
 transform = Transform3D(2.2373927, 0, 0, 0, -9.7799536e-08, 2.2373927, 0, -2.2373927, -9.7799536e-08, 3.9055216, 0, -2.1463141)
 double_sided = false
 modulate = Color(0, 0, 0, 1)
-text = "100%"
-font_size = 64
+text = "100"
+font_size = 124
 outline_size = 0
 metadata/_edit_group_ = true
 
