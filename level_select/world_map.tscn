@@ -27,11 +27,10 @@ transform = Transform3D(0.9988295, -0.0018545385, -0.048335254, -0.043642193, 0.
 environment = SubResource("Environment_w1hta")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=970838691]
-transform = Transform3D(0.5704547, 0.05766486, -0.81930226, 0.6624204, 0.5574424, 0.5004572, 0.48557255, -0.82821065, 0.27979723, 0, 35.314022, 0)
-light_color = Color(1, 0.99215686, 0.9411765, 1)
-light_energy = 0.75
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.1736482, 0, -0.17364818, 0.98480785, 0, 35.314022, 0)
+light_color = Color(0.9999998, 0.9864587, 0.90042436, 1)
+light_energy = 1.3
 shadow_enabled = true
-directional_shadow_mode = 0
 directional_shadow_fade_start = 1.0
 directional_shadow_max_distance = 300.0
 
