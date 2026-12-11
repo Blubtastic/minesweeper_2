@@ -20,8 +20,8 @@ material = SubResource("StandardMaterial3D_21d2b")
 height = 0.11621094
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_w1hta"]
-height = 0.85961914
-radius = 1.0205078
+height = 0.3017578
+radius = 0.5361328
 
 [sub_resource type="Gradient" id="Gradient_ahdlk"]
 offsets = PackedFloat32Array(0.9983108, 1)
@@ -50,7 +50,7 @@ mesh = SubResource("CylinderMesh_bs8mt")
 skeleton = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2093422499]
-transform = Transform3D(7.6222644, 0, 0, 0, 7.6222644, 0, 0, 0, 7.6222644, 0, 2.5950313, 0)
+transform = Transform3D(7.6222644, 0, 0, 0, 7.6222644, 0, 0, 0, 7.6222644, 0, 0.4689479, 0)
 shape = SubResource("CylinderShape3D_w1hta")
 
 [node name="LevelName" type="Label3D" parent="." unique_id=438931464]
