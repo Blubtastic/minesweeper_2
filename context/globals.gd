@@ -23,7 +23,7 @@ var despawn_border_z := -2.0
 var is_2p: bool = false
 var dead_player_count: int = 0
 var player_speed: float = 5 # in the future, should be local
-var player_positions := { 1: Vector3.ZERO, 2: Vector3.ZERO }
+var players: Dictionary = { 1: null, 2: null }
 
 ## EVENTS
 signal level_failed()
@@ -43,19 +43,29 @@ func _physics_process(delta: float) -> void:
 		move_world_by_player_positions()
 
 func move_world_by_player_positions() -> void:
-	var average_z_position: float = (player_positions[1].z + player_positions[2].z) / 2
-	var z_position: float = (average_z_position if is_2p else player_positions[1].z)  + top_offset
+	var z_position: float = get_average_player_position()  + top_offset
 	var ratio := 1 - (z_position / world_height)
 
 	var max_negative_speed: float = 0.0 if despawn_border_z < 3.0 else -player_speed
 	set_world_speed(clamp(ratio*world_speed_strength * player_speed, max_negative_speed, player_speed))
 
+func get_average_player_position() -> float:
+	if players[1] != null and players[2] != null:
+		return (players[1].position.z + players[2].position.z) / 2
+	if players[1] != null and players[2] == null:
+		return players[1].position.z
+	if players[2] != null and players[1] == null:
+		return players[2].position.z
+	if players[1] == null and players[2] == null:
+		return -1
+	return -1
+
 
 func set_world_speed(speed: float) -> void:
 	world_speed = speed
 
-func set_player_position(player_num: int, position: Vector3) -> void:
-	player_positions[player_num] = position
+func set_player(player_num: int, player: Player) -> void:
+	players[player_num] = player
 
 
 # ==================== FAIL AND RESET LEVEL ====================

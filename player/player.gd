@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	Globals.set_player_position(id, position)
+	Globals.set_player(id, self)
 	var direction := Vector3.ZERO if Globals.is_level_over else player_inputs.get_direction()
 	var speed_multiplier := player_inputs.get_speed_multiplier()
 	player_movement.handle_base_movement(delta)
