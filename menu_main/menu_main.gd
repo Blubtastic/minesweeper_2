@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var env: WorldEnvironment = $Environment/Environment
 @onready var animate_sun: AnimationPlayer = $Environment/AnimateSun
+@onready var main_menu_ui: MainMenuUI = $MainMenuUI
 
 func _ready() -> void:
 	Music.stop_music()
@@ -18,3 +19,13 @@ func fade_in_fog() -> void:
 	tween_end.set_ease(Tween.EASE_IN_OUT)
 	tween_start.tween_property(env.environment, "fog_depth_begin", 6.0, 3.0)
 	tween_end.tween_property(env.environment, "fog_depth_end", 55.0, 3.0)
+
+
+func _process(_delta: float) -> void:
+	if main_menu_ui.active_button == 1:
+		$Environment/SpotLight3D1P.visible = true
+		$Environment/SpotLight3D2P.visible = false
+	if main_menu_ui.active_button == 2:
+		$Environment/SpotLight3D1P.visible = true
+		$Environment/SpotLight3D2P.visible = true
+	

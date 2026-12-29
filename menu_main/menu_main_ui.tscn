@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b7ft5a8elf3ba" path="res://menu_main/menu_main_ui.gd" id="1_22c1r"]
 [ext_resource type="PackedScene" uid="uid://bmqrf2wci1n7g" path="res://shared/ui/cutout_button/cutout_button.tscn" id="4_cw3po"]
 
-[node name="Menu2D" type="Control" unique_id=772130292]
+[node name="MainMenuUI" type="Control" unique_id=772130292]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -77,11 +77,11 @@ theme_override_constants/separation = 0
 
 [node name="SinglePlayer" parent="MarginContainer/VBoxContainer2" unique_id=423042115 instance=ExtResource("4_cw3po")]
 layout_mode = 2
-new_text = "SINGLE PLAYER"
+new_text = "ONE CAR"
 
 [node name="CoOp" parent="MarginContainer/VBoxContainer2" unique_id=1250489245 instance=ExtResource("4_cw3po")]
 layout_mode = 2
-new_text = "CO-OP"
+new_text = "TWO CARS"
 
 [connection signal="pressed" from="AnchorBottomLeft/ResetSavedData" to="." method="_on_reset_saved_data_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer2/SinglePlayer" to="." method="_on_single_player_pressed"]

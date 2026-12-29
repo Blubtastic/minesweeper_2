@@ -87,7 +87,7 @@ size = Vector3(25, 2, 25)
 [node name="MainMenu" type="Node3D" unique_id=331791909]
 script = ExtResource("1_yigw5")
 
-[node name="MainMenu2D" parent="." unique_id=415943921 instance=ExtResource("1_6tlrr")]
+[node name="MainMenuUI" parent="." unique_id=415943921 instance=ExtResource("1_6tlrr")]
 version_number = "0.0.71"
 
 [node name="Environment" type="Node3D" parent="." unique_id=2048450430]
@@ -139,6 +139,24 @@ spot_range = 7.77803
 spot_attenuation = -0.2
 spot_angle = 54.8844
 spot_angle_attenuation = 0.406127
+
+[node name="SpotLight3D1P" type="SpotLight3D" parent="Environment" unique_id=1421636735]
+transform = Transform3D(0.9847494, 0.17296861, -0.01872573, -0.031582188, 0.28356528, 0.95843273, 0.17108876, -0.94322455, 0.28470343, 0.26879138, -0.12435317, -1.0932966)
+light_specular = 7.0
+shadow_enabled = true
+spot_range = 3.54
+spot_attenuation = 10.0
+spot_angle = 35.96
+spot_angle_attenuation = 0.0507657
+
+[node name="SpotLight3D2P" type="SpotLight3D" parent="Environment" unique_id=2004582750]
+transform = Transform3D(0.9926129, -0.11952468, 0.020820376, 0, 0.17160897, 0.9851652, -0.12132452, -0.97788763, 0.17034128, 2.4876776, -0.12435317, -1.674647)
+light_specular = 7.0
+shadow_enabled = true
+spot_range = 3.54
+spot_attenuation = 10.0
+spot_angle = 35.96
+spot_angle_attenuation = 0.0507657
 
 [node name="LogoMinedriver" parent="." unique_id=82306354 instance=ExtResource("2_604no")]
 transform = Transform3D(0.89576995, 0.13127567, 0.0022069323, -0.017711831, 0.13590278, -0.8949069, -0.13009404, 0.88540304, 0.13703433, 1.3533202, 0.77735, -1.9982222)

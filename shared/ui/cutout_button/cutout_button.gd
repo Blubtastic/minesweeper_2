@@ -1,5 +1,7 @@
 extends Button
 
+class_name CutoutButton
+
 @onready var normal_label: Label = $Label
 @onready var active_label: Label = $SubViewportContainer/SubViewport/ColorRect/Label
 @export var new_text: String = ''
