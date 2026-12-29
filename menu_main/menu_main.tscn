@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cepp6yh5xptsm" path="res://shared/cube/wind_for_flags.tscn" id="17_8pftn"]
 [ext_resource type="PackedScene" uid="uid://dea5i6ctdoka7" path="res://shared/MousePointer.blend" id="18_3py1y"]
 [ext_resource type="PackedScene" uid="uid://ct1klwp66j4cx" path="res://menu_main/cogwheel.blend" id="20_f5s2h"]
+[ext_resource type="PackedScene" uid="uid://bjsni6oghsg5a" path="res://shared/Smiley.blend" id="21_x8d1k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wk0pr"]
 
@@ -34,6 +35,7 @@ sky_custom_fov = 77.3
 sky_rotation = Vector3(-0.57246804, -3.9898226, -1.3107423)
 ssao_enabled = true
 glow_enabled = true
+glow_intensity = 2.5
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.53408974, 0.7327673, 0.83177286, 1)
@@ -89,6 +91,35 @@ size = Vector3(1.5, 0.79707, 1.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_8uxxo"]
 size = Vector3(25, 2, 25)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8d1k"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.078
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cnh0y"]
+next_pass = SubResource("StandardMaterial3D_x8d1k")
+diffuse_mode = 3
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 16.0
+rim_tint = 1.0
+clearcoat_roughness = 1.0
+stencil_mode = 1
+stencil_flags = 2
+stencil_outline_thickness = 0.078
+
+[sub_resource type="SphereMesh" id="SphereMesh_x8d1k"]
+material = SubResource("StandardMaterial3D_cnh0y")
+radius = 0.05
+height = 0.1
+
 [node name="MainMenu" type="Node3D" unique_id=331791909]
 script = ExtResource("1_yigw5")
 
@@ -120,22 +151,13 @@ transform = Transform3D(0.988466, 0.025256459, 0.14932205, -0.014881552, 0.99742
 fov = 105.0
 
 [node name="SpotLight3DTop" type="SpotLight3D" parent="Environment" unique_id=2071886049]
-transform = Transform3D(0.99506366, 0.09712259, 0.020384755, -0.0215754, 0.011224688, 0.99970424, 0.09686505, -0.99520916, 0.013264738, -0.18180656, 5.1103644, -0.7569468)
+transform = Transform3D(0.99506366, 0.09712259, 0.020384755, -0.0215754, 0.011224688, 0.99970424, 0.09686505, -0.99520916, 0.013264738, 2.6608038, 5.1103644, -0.7569468)
 light_color = Color(1, 1, 0.890196, 1)
 light_energy = 16.0
+light_specular = 6.0
 light_bake_mode = 1
 spot_range = 5.937202
 spot_angle_attenuation = 1e-05
-
-[node name="SpotLight3DLeft" type="SpotLight3D" parent="Environment" unique_id=2069966545]
-transform = Transform3D(-0.8979619, -0.13865134, -0.41766042, -0.11969718, -0.83633816, 0.53498703, -0.42348203, 0.53039074, 0.7344036, -1.512907, 3.583141, 1.4291188)
-light_color = Color(1, 1, 0.890196, 1)
-light_energy = 0.8
-light_bake_mode = 1
-spot_range = 7.77803
-spot_attenuation = -0.2
-spot_angle = 54.8844
-spot_angle_attenuation = 0.406127
 
 [node name="SpotLight3DRight" type="SpotLight3D" parent="Environment" unique_id=893002526]
 transform = Transform3D(0.0046782894, -0.018943802, 0.9998096, -0.038494598, 0.99907607, 0.019110026, -0.9992479, -0.03857667, 0.0039447327, 4.48749, 1.12939, -0.390179)
@@ -152,17 +174,20 @@ spot_angle_attenuation = 0.406127
 script = ExtResource("3_w3hll")
 
 [node name="SpotLight3D1P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=1421636735]
-transform = Transform3D(0.9847494, 0.17296861, -0.01872573, -0.031582188, 0.28356528, 0.95843273, 0.17108876, -0.94322455, 0.28470343, 0.26879138, -0.12435317, -1.0932966)
+transform = Transform3D(0.9757023, 0.21809278, 0.020989427, -0.023918482, 0.0107987095, 0.9996556, 0.21779102, -0.9758683, 0.015752776, 0.4356507, 0.28704116, -1.341319)
+visible = false
 light_energy = 0.0
-light_specular = 7.0
+light_size = 0.35
+light_specular = 16.0
 shadow_enabled = true
-spot_range = 3.54
-spot_attenuation = 10.0
+spot_range = 1.4202993
+spot_attenuation = -10.0
 spot_angle = 35.96
 spot_angle_attenuation = 0.0507657
 
 [node name="SpotLight3D2P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=2004582750]
 transform = Transform3D(0.9926129, -0.11952468, 0.020820376, 0, 0.17160897, 0.9851652, -0.12132452, -0.97788763, 0.17034128, 2.4876776, -0.12435317, -1.674647)
+visible = false
 light_energy = 0.0
 light_specular = 7.0
 shadow_enabled = true
@@ -173,6 +198,7 @@ spot_angle_attenuation = 0.0507657
 
 [node name="SpotLight3D2Settings" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=1007589355]
 transform = Transform3D(0.88284665, 0.40368333, 0.24004485, -0.06706178, -0.39751428, 0.9151421, 0.46484888, -0.824028, -0.32387245, 1.7848626, -0.12435317, -1.5018303)
+visible = false
 light_energy = 0.0
 light_specular = 7.0
 shadow_enabled = true
@@ -541,13 +567,21 @@ font_size = 12
 outline_size = 2
 
 [node name="PlayerModel1" parent="Players" unique_id=821829841 instance=ExtResource("13_ri56e")]
-transform = Transform3D(-0.15204643, 0, -0.25201425, 0, 0.29432848, 0, 0.25201425, 0, -0.15204643, 0.44055393, -0.957, -1.2979035)
+transform = Transform3D(-0.1518403, -0.007914399, -0.25201425, -0.015320545, 0.2939295, 4.656613e-10, 0.25167263, 0.013117976, -0.15204643, 0.44055393, -0.957, -1.2979035)
 
 [node name="LabelP" type="Label3D" parent="Players/PlayerModel1" unique_id=1399456086]
-transform = Transform3D(-2.9989882, -0.075713105, 0.018386258, -0.07478185, 2.9958467, 0.13896148, -0.021867871, 0.13845628, -2.9967234, -0.014286116, -0.17364381, -1.317569)
+transform = Transform3D(-2.9910293, -0.23155192, 0.011127591, -0.23078544, 2.9878454, 0.13973024, -0.021867752, 0.13845634, -2.9967241, -0.005229473, -0.17415166, -1.3175693)
 text = "P1"
 font_size = 12
 outline_size = 1
+
+[node name="Eye1" type="MeshInstance3D" parent="Players/PlayerModel1" unique_id=1051109340]
+transform = Transform3D(0.99864435, -0.05205254, 8.940697e-08, 0.052052535, 0.99864495, -1.1175871e-08, -3.874302e-07, -4.941586e-09, 0.9999999, 0.3677745, 0.31558704, -1.1227504)
+mesh = SubResource("SphereMesh_x8d1k")
+
+[node name="Eye2" type="MeshInstance3D" parent="Players/PlayerModel1" unique_id=1757683769]
+transform = Transform3D(0.99864435, -0.05205254, 8.940697e-08, 0.052052535, 0.99864495, -1.1175871e-08, -3.874302e-07, -4.941586e-09, 0.9999999, -0.4082842, 0.2751367, -1.1227506)
+mesh = SubResource("SphereMesh_x8d1k")
 
 [node name="FrontMineClearer" parent="Players" unique_id=2052771200 instance=ExtResource("14_1xi1x")]
 transform = Transform3D(-0.28728783, -0.03197113, -0.08394504, 0.0232355, 0.24527113, -0.1729332, 0.08676972, -0.17153299, -0.23162594, 3.3303354, -1.4033921, -2.3169167)
@@ -579,4 +613,7 @@ transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 5.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.852795)
 
 [node name="Cogwheel" parent="." unique_id=19073353 instance=ExtResource("20_f5s2h")]
-transform = Transform3D(0.11511161, -0.008097344, 0.04330107, 0.020808456, 0.11677915, -0.033479404, -0.038827278, 0.038578425, 0.1104327, 1.4923129, -1.1708148, -1.0344831)
+transform = Transform3D(0.11709806, 0.0004350415, 0.0384589, 0.010713543, 0.11799795, -0.03395492, -0.036939092, 0.035602342, 0.11206788, 1.4917275, -1.1623716, -1.0316938)
+
+[node name="Smiley" parent="Cogwheel" unique_id=659191366 instance=ExtResource("21_x8d1k")]
+transform = Transform3D(1.3677499, 1.02427, -0.13192976, 0.18501008, -0.027620316, 1.7036101, 1.0160255, -1.37382, -0.13261306, 0.005334854, -0.07208252, -0.00022125244)

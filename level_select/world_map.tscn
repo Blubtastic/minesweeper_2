@@ -8,8 +8,15 @@
 [ext_resource type="Script" uid="uid://c7cvy1cewxthw" path="res://level_select/player_model.gd" id="4_sjvwx"]
 [ext_resource type="PackedScene" uid="uid://m40ygfonv80c" path="res://shared/cube/cube_top.blend" id="6_1u1jw"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ljjc4"]
+
+[sub_resource type="Sky" id="Sky_6au8e"]
+sky_material = SubResource("ProceduralSkyMaterial_ljjc4")
+
 [sub_resource type="Environment" id="Environment_w1hta"]
-background_energy_multiplier = 2.0
+background_mode = 2
+sky = SubResource("Sky_6au8e")
+ssao_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edioh"]
 albedo_color = Color(1, 0, 0, 1)
@@ -56,9 +63,9 @@ environment = SubResource("Environment_w1hta")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=970838691]
 transform = Transform3D(-0.88649994, -0.05240572, 0.45975196, -0.0039952807, 0.99439585, 0.105644405, -0.46271187, 0.09181695, -0.8817413, 0, 35.314022, 0)
 light_color = Color(0.9999998, 0.9864587, 0.90042436, 1)
-light_energy = 1.6
 shadow_enabled = true
 directional_shadow_mode = 0
+directional_shadow_split_3 = 1.0
 directional_shadow_fade_start = 1.0
 directional_shadow_max_distance = 300.0
 
