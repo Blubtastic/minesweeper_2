@@ -10,6 +10,20 @@
 [sub_resource type="Environment" id="Environment_w1hta"]
 background_energy_multiplier = 2.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edioh"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjvwx"]
+material = SubResource("StandardMaterial3D_edioh")
+size = Vector3(0.24, 0.01, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_778wx"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1u1jw"]
+material = SubResource("StandardMaterial3D_778wx")
+size = Vector3(0.24, 0.01, 0.4)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_e722s"]
 size = Vector3(500, 100, 500)
 
@@ -38,8 +52,29 @@ directional_shadow_max_distance = 300.0
 [node name="world_map" parent="." unique_id=682296374 instance=ExtResource("1_ur4yk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010108948, -0.529541, -0.00491333)
 
-[node name="PlayerModel" parent="." unique_id=342861743 instance=ExtResource("2_fchgy")]
-transform = Transform3D(-0.34267542, 0, -1.6547134, 0, 1.6898593, 0, 1.6547134, 0, -0.34267542, -12.642956, 6.2718954, 18.298227)
+[node name="PlayerModel" type="Node3D" parent="." unique_id=861398604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.459192, 6.2619243, 18.52542)
+
+[node name="1P" parent="PlayerModel" unique_id=342861743 instance=ExtResource("2_fchgy")]
+transform = Transform3D(-0.34267542, 0, -1.6547134, 0, 1.6898593, 0, 1.6547134, 0, -0.34267542, 0, 0, 0)
+visible = false
+
+[node name="2P2" type="Node3D" parent="PlayerModel" unique_id=1575655396]
+visible = false
+
+[node name="1P" parent="PlayerModel/2P2" unique_id=1344499569 instance=ExtResource("2_fchgy")]
+transform = Transform3D(-0.5066675, 0, -1.6120765, 0, 1.6898593, 0, 1.6120765, 0, -0.5066675, 0.36386585, 0, -1.7794743)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerModel/2P2/1P" unique_id=1533853424]
+transform = Transform3D(3.5177877, 0, 0, 0, 3.517788, 0, 0, 0, 3.5177877, 1.2285731e-08, 0.7045744, 0.046713974)
+mesh = SubResource("BoxMesh_sjvwx")
+
+[node name="2P" parent="PlayerModel/2P2" unique_id=1198179714 instance=ExtResource("2_fchgy")]
+transform = Transform3D(-1.0241295, 0, -1.3441211, 0, 1.6898593, 0, 1.3441211, 0, -1.0241295, -0.7601013, -1.9073486e-06, 1.5665245)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerModel/2P2/2P" unique_id=996778889]
+transform = Transform3D(3.5177877, 0, 0, 0, 3.517788, 0, 0, 0, 3.5177877, 1.2285731e-08, 0.7045744, 0.046713974)
+mesh = SubResource("BoxMesh_1u1jw")
 
 [node name="Levels" type="Node3D" parent="." unique_id=49850306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7782135, 0)
