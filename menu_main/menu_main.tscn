@@ -28,8 +28,11 @@ sky_material = SubResource("ProceduralSkyMaterial_wk0pr")
 
 [sub_resource type="Environment" id="Environment_rmr83"]
 background_mode = 2
+background_energy_multiplier = 0.5
 sky = SubResource("Sky_41lmj")
-sky_rotation = Vector3(-2.120575, 0, 0)
+sky_custom_fov = 77.3
+sky_rotation = Vector3(-0.57246804, -3.9898226, -1.3107423)
+ssao_enabled = true
 glow_enabled = true
 fog_enabled = true
 fog_mode = 1
@@ -71,7 +74,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2.5),
 "transitions": PackedFloat32Array(-2, 1),
 "update": 0,
-"values": [Vector3(1.5568337, 0.40840703, -1.3107423), Vector3(-0.57316387, 0.40920773, -1.310303)]
+"values": [Vector3(1.5568337, 0.40840703, -1.3107423), Vector3(-0.572468, -3.9898226, -1.3107423)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f5s2h"]
@@ -98,21 +101,22 @@ version_number = "0.0.71"
 environment = SubResource("Environment_rmr83")
 
 [node name="Sun" type="DirectionalLight3D" parent="Environment" unique_id=252903075]
-transform = Transform3D(-0.14777197, 0.9890059, 0.0055450303, -0.013492664, 0.0035901214, -0.99990255, -0.98892915, -0.14783241, 0.012813809, -3.1537516, 0, 4.893396)
+transform = Transform3D(-0.14777194, 0.9890059, 0.0055450303, -0.013492662, 0.0035901214, -0.99990255, -0.98892903, -0.14783241, 0.012813809, -3.1537516, 0, 4.893396)
 light_color = Color(0.999999, 0.997401, 0.807223, 1)
-light_energy = 0.1
+light_energy = 0.5
+light_specular = 2.0
 shadow_enabled = true
-shadow_normal_bias = 1.0
-directional_shadow_split_1 = 0.2
-directional_shadow_split_2 = 0.32
-directional_shadow_split_3 = 0.4
+directional_shadow_split_1 = 0.01
+directional_shadow_split_2 = 0.03
+directional_shadow_split_3 = 0.08
+directional_shadow_blend_splits = true
 
 [node name="AnimateSun" type="AnimationPlayer" parent="Environment" unique_id=1301209470]
 libraries/ = SubResource("AnimationLibrary_f5s2h")
 playback_auto_capture_ease_type = 2
 
 [node name="Camera3D" type="Camera3D" parent="Environment" unique_id=280486300]
-transform = Transform3D(0.988466, 0.025256459, 0.14932205, -0.014881552, 0.9974224, -0.07019358, -0.15070999, 0.06716182, 0.98629403, 1.6215525, -0.499623, -0.31670368)
+transform = Transform3D(0.988466, 0.025256459, 0.14932205, -0.014881552, 0.9974224, -0.070193574, -0.15070999, 0.06716182, 0.98629403, 1.6215525, -0.499623, -0.31670368)
 fov = 105.0
 
 [node name="SpotLight3DTop" type="SpotLight3D" parent="Environment" unique_id=2071886049]
@@ -126,6 +130,7 @@ spot_angle_attenuation = 1e-05
 [node name="SpotLight3DLeft" type="SpotLight3D" parent="Environment" unique_id=2069966545]
 transform = Transform3D(-0.8979619, -0.13865134, -0.41766042, -0.11969718, -0.83633816, 0.53498703, -0.42348203, 0.53039074, 0.7344036, -1.512907, 3.583141, 1.4291188)
 light_color = Color(1, 1, 0.890196, 1)
+light_energy = 0.8
 light_bake_mode = 1
 spot_range = 7.77803
 spot_attenuation = -0.2
@@ -136,6 +141,7 @@ spot_angle_attenuation = 0.406127
 transform = Transform3D(0.0046782894, -0.018943802, 0.9998096, -0.038494598, 0.99907607, 0.019110026, -0.9992479, -0.03857667, 0.0039447327, 4.48749, 1.12939, -0.390179)
 light_color = Color(1, 1, 0.890196, 1)
 light_energy = 0.25
+light_specular = 4.0
 light_bake_mode = 1
 spot_range = 7.77803
 spot_attenuation = -0.2
