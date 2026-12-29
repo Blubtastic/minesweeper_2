@@ -8,6 +8,7 @@ extends Control
 var amount: float = 0.0
 var blur_has_started: bool = false
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	elements.visible = false
@@ -15,20 +16,25 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	elements.visible = true
 
+
 func _physics_process(delta: float) -> void:
 	if blur_has_started:
 		amount += delta*blur_speed
 	if amount < max_blur:
 		blur.material.set_shader_parameter("amount", amount)
 
+
 func start_blur_after_delay(delay: float = 1) -> void:
 	await get_tree().create_timer(delay).timeout
 	blur_has_started = true
 
 
-func _on_main_menu_pressed() -> void:
-	get_tree().change_scene_to_file("res://menu_main/menu_main.tscn")
-
 func _on_try_again_pressed() -> void:
 	Globals.reset_level()
 	get_tree().reload_current_scene()
+
+func _on_world_map_pressed() -> void:
+	get_tree().change_scene_to_file("res://level_select/world_map.tscn")
+
+func _on_main_menu_pressed() -> void:
+	get_tree().change_scene_to_file("res://menu_main/menu_main.tscn")
