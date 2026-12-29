@@ -3,6 +3,8 @@ extends Node3D
 @onready var env: WorldEnvironment = $Environment/Environment
 @onready var animate_sun: AnimationPlayer = $Environment/AnimateSun
 @onready var main_menu_ui: MainMenuUI = $MainMenuUI
+@onready var player_spotlights: Node3D = $Environment/PlayerSpotlights
+
 
 func _ready() -> void:
 	Music.stop_music()
@@ -10,6 +12,7 @@ func _ready() -> void:
 	env.environment.fog_depth_begin = 0.0
 	env.environment.fog_depth_end = 55.0
 	fade_in_fog()
+
 
 func fade_in_fog() -> void:
 	animate_sun.play("animate_sun")
@@ -23,9 +26,8 @@ func fade_in_fog() -> void:
 
 func _process(_delta: float) -> void:
 	if main_menu_ui.active_button == 1:
-		$Environment/SpotLight3D1P.visible = true
-		$Environment/SpotLight3D2P.visible = false
+		player_spotlights.one_car()
 	if main_menu_ui.active_button == 2:
-		$Environment/SpotLight3D1P.visible = true
-		$Environment/SpotLight3D2P.visible = true
-	
+		player_spotlights.two_cars()
+	if main_menu_ui.active_button == 3:
+		player_spotlights.no_cars()

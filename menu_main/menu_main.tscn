@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://djo5f2ggqxdt3" path="res://menu_main/menu_main.gd" id="1_yigw5"]
 [ext_resource type="PackedScene" uid="uid://biv38ja3npifj" path="res://menu_main/logo_minedriver.blend" id="2_604no"]
 [ext_resource type="PackedScene" uid="uid://kll47d13opx8" path="res://moving_chunk/forest_chunk_optimized.blend" id="3_bj7it"]
+[ext_resource type="Script" uid="uid://4gsru6p6ndgk" path="res://menu_main/player_spotlights.gd" id="3_w3hll"]
 [ext_resource type="PackedScene" uid="uid://62fr2rhqfdeo" path="res://shared/particles/snow.tscn" id="4_v5f0t"]
 [ext_resource type="PackedScene" uid="uid://drynt1383xlht" path="res://player/particles/player_trail.tscn" id="5_h4t8p"]
 [ext_resource type="PackedScene" uid="uid://6vgydb5dyp6p" path="res://main/assets/fence_post.blend" id="5_r0op6"]
@@ -140,8 +141,12 @@ spot_attenuation = -0.2
 spot_angle = 54.8844
 spot_angle_attenuation = 0.406127
 
-[node name="SpotLight3D1P" type="SpotLight3D" parent="Environment" unique_id=1421636735]
+[node name="PlayerSpotlights" type="Node3D" parent="Environment" unique_id=239187686]
+script = ExtResource("3_w3hll")
+
+[node name="SpotLight3D1P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=1421636735]
 transform = Transform3D(0.9847494, 0.17296861, -0.01872573, -0.031582188, 0.28356528, 0.95843273, 0.17108876, -0.94322455, 0.28470343, 0.26879138, -0.12435317, -1.0932966)
+visible = false
 light_specular = 7.0
 shadow_enabled = true
 spot_range = 3.54
@@ -149,8 +154,9 @@ spot_attenuation = 10.0
 spot_angle = 35.96
 spot_angle_attenuation = 0.0507657
 
-[node name="SpotLight3D2P" type="SpotLight3D" parent="Environment" unique_id=2004582750]
+[node name="SpotLight3D2P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=2004582750]
 transform = Transform3D(0.9926129, -0.11952468, 0.020820376, 0, 0.17160897, 0.9851652, -0.12132452, -0.97788763, 0.17034128, 2.4876776, -0.12435317, -1.674647)
+visible = false
 light_specular = 7.0
 shadow_enabled = true
 spot_range = 3.54
