@@ -13,9 +13,12 @@ func _ready() -> void:
 		level.was_hovered.connect(handle_was_hovered)
 	$"PlayerModel/1P".visible = false if Globals.is_2p else true
 	$"PlayerModel/2P2".visible = true if Globals.is_2p else false
+	handle_focus_change(selected_level)
 
 func move_to_position(new_position: Vector3) -> void:
-	player_model.position = Vector3(new_position.x, player_model.position.y, new_position.z)
+	#player_model.position = Vector3(new_position.x, player_model.position.y, new_position.z)
+	var new_player_position := Vector3(new_position.x, player_model.position.y, new_position.z)
+	player_model.move_to_position(new_player_position)
 
 
 func _input(event: InputEvent) -> void:
