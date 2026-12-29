@@ -6,6 +6,7 @@ extends Control
 @export var blur_speed: float = 12
 @onready var elements: Control = $Elements
 @onready var blur: TextureRect = $Blur
+@onready var dim: ColorRect = $Dim
 
 var amount: float = 0.0
 var blur_has_started: bool = false
@@ -18,6 +19,7 @@ func _ready() -> void:
 	await get_tree().create_timer(1.2).timeout
 	elements.visible = true
 	try_again.grab_focus()
+	dim.modulate.a = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -25,6 +27,7 @@ func _physics_process(delta: float) -> void:
 		amount += delta*blur_speed
 	if amount < max_blur:
 		blur.material.set_shader_parameter("amount", amount)
+		dim.modulate.a = amount / 8
 
 
 func start_blur_after_delay(delay: float = 1) -> void:

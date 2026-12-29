@@ -19,6 +19,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8og0a")
 
+[node name="Dim" type="ColorRect" parent="." unique_id=2133279633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.39215687)
+
 [node name="Blur" type="TextureRect" parent="." unique_id=987580927]
 material = SubResource("ShaderMaterial_a48gh")
 layout_mode = 1
