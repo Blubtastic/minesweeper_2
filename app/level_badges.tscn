@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cv31h13tfxlto"]
+
+[ext_resource type="Script" uid="uid://bdbrkd8l8ysk4" path="res://app/level_badges.gd" id="1_5he7g"]
+[ext_resource type="Texture2D" uid="uid://bbmrqpy0a6rwh" path="res://app/assets/checkmark.png" id="1_sfc18"]
+[ext_resource type="Texture2D" uid="uid://bqrpeihkp4oan" path="res://app/assets/ace.png" id="2_5he7g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eiebi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbfvu"]
+bg_color = Color(5.4147094e-08, 0.16003817, 0.03146844, 1)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bme8k"]
+
+[sub_resource type="Gradient" id="Gradient_v7a3x"]
+offsets = PackedFloat32Array(0.9983108, 1)
+colors = PackedColorArray(2.2140146e-06, 0.99213976, 0.36688584, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l5kb5"]
+gradient = SubResource("Gradient_v7a3x")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[node name="LevelBadges" type="MarginContainer" unique_id=1525060833]
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_bottom = 32
+script = ExtResource("1_5he7g")
+metadata/_edit_group_ = true
+
+[node name="Backgrounds" type="PanelContainer" parent="." unique_id=487469748]
+custom_minimum_size = Vector2(250, -1)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_eiebi")
+
+[node name="1" type="PanelContainer" parent="Backgrounds" unique_id=1027308100]
+custom_minimum_size = Vector2(74, 74)
+custom_maximum_size = Vector2(74, 74)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Checkmark" type="TextureRect" parent="Backgrounds/1" unique_id=164989427]
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_sfc18")
+
+[node name="2" type="PanelContainer" parent="Backgrounds" unique_id=1258711224]
+custom_minimum_size = Vector2(74, 74)
+custom_maximum_size = Vector2(74, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Ace" type="TextureRect" parent="Backgrounds/2" unique_id=1017462846]
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_5he7g")
+
+[node name="3" type="PanelContainer" parent="Backgrounds" unique_id=2056485789]
+custom_minimum_size = Vector2(74, 74)
+custom_maximum_size = Vector2(74, 74)
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Label" type="RichTextLabel" parent="Backgrounds/3" unique_id=1554941190]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 14
+text = "100%"
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icons" type="PanelContainer" parent="." unique_id=647810143]
+custom_minimum_size = Vector2(250, 74)
+custom_maximum_size = Vector2(250, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bme8k")
+
+[node name="IconClear" type="PanelContainer" parent="Icons" unique_id=571680148]
+layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Circle" type="TextureRect" parent="Icons/IconClear" unique_id=605681117]
+layout_mode = 2
+offset_transform_enabled = true
+texture = SubResource("GradientTexture2D_l5kb5")
+expand_mode = 2
+
+[node name="Checkmark" type="TextureRect" parent="Icons/IconClear" unique_id=1861967453]
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_sfc18")
+
+[node name="IconAce" type="PanelContainer" parent="Icons" unique_id=643845620]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Circle" type="TextureRect" parent="Icons/IconAce" unique_id=430727289]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_l5kb5")
+expand_mode = 2
+
+[node name="Ace" type="TextureRect" parent="Icons/IconAce" unique_id=377832292]
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_5he7g")
+
+[node name="IconFullClear" type="PanelContainer" parent="Icons" unique_id=1129219977]
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_pbfvu")
+
+[node name="Circle" type="TextureRect" parent="Icons/IconFullClear" unique_id=1898379576]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_l5kb5")
+expand_mode = 2
+
+[node name="Label" type="RichTextLabel" parent="Icons/IconFullClear" unique_id=1247735685]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 14
+text = "100%"
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,5 +1,7 @@
 extends Control
 
+@onready var try_again: Button = $Elements/Control/VBoxContainer/TryAgain
+
 @export var max_blur: float = 3
 @export var blur_speed: float = 12
 @onready var elements: Control = $Elements
@@ -15,6 +17,7 @@ func _ready() -> void:
 	start_blur_after_delay()
 	await get_tree().create_timer(1.2).timeout
 	elements.visible = true
+	try_again.grab_focus()
 
 
 func _physics_process(delta: float) -> void:

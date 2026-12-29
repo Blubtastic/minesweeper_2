@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://ck8cc332mqpua"]
 
-[ext_resource type="Script" uid="uid://c1gwtejje3dmj" path="res://game_over/game_over_score.gd" id="1_5eixk"]
 [ext_resource type="Script" uid="uid://skwev3mkt1g5" path="res://game_over/game_over.gd" id="1_8og0a"]
 [ext_resource type="Shader" uid="uid://dvxkh85q1fbvj" path="res://game_over/blur_shader.gdshader" id="2_02873"]
 [ext_resource type="Texture2D" uid="uid://dw7o1danwup2e" path="res://game_over/white.png" id="3_5q8jb"]
+[ext_resource type="PackedScene" uid="uid://cv31h13tfxlto" path="res://app/level_badges.tscn" id="4_otqin"]
 [ext_resource type="PackedScene" uid="uid://bmqrf2wci1n7g" path="res://shared/ui/cutout_button/cutout_button.tscn" id="6_8daw5"]
-[ext_resource type="PackedScene" uid="uid://dsohjmkv58eia" path="res://shared/ui/button.tscn" id="6_fut5c"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a48gh"]
 shader = ExtResource("2_02873")
@@ -48,51 +47,33 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="Elements/Control" unique_id=87844780]
-layout_mode = 0
-offset_left = -191.0
-offset_top = -158.0
-offset_right = 196.0
-offset_bottom = -70.0
-theme_override_font_sizes/font_size = 64
+[node name="Title" type="Label" parent="Elements/Control" unique_id=1920187685]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_top = -331.0
+offset_right = 217.0
+offset_bottom = -221.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
 text = "Game Over"
 horizontal_alignment = 1
 
-[node name="ScoreAndText" type="Label" parent="Elements/Control" unique_id=180617542]
-visible = false
-layout_mode = 0
-offset_left = -192.0
-offset_top = -54.0
-offset_right = 197.0
-offset_bottom = -20.0
-theme_override_font_sizes/font_size = 24
-text = "Your score is 1530"
-horizontal_alignment = 1
-script = ExtResource("1_5eixk")
-
-[node name="MainMenu" parent="Elements/Control" unique_id=725143166 instance=ExtResource("6_fut5c")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -170.0
-offset_top = 65.0
-offset_right = -27.0
-offset_bottom = 111.0
-text = "Main menu"
-
-[node name="TryAgain" parent="Elements/Control" unique_id=616473934 instance=ExtResource("6_fut5c")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 38.0
-offset_top = 65.0
-offset_right = 175.0
-offset_bottom = 111.0
-text = "Try again"
+[node name="LevelBadges" parent="Elements/Control" unique_id=1525060833 instance=ExtResource("4_otqin")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -238.0
+offset_right = 125.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Elements/Control" unique_id=1848664518]
 layout_mode = 1
@@ -100,9 +81,11 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -185.0
+offset_top = -42.0
 offset_right = 185.0
-offset_bottom = 126.0
+offset_bottom = 150.0
 grow_horizontal = 2
+metadata/_edit_group_ = true
 
 [node name="TryAgain" parent="Elements/Control/VBoxContainer" unique_id=41960714 instance=ExtResource("6_8daw5")]
 layout_mode = 2

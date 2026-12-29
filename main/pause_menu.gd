@@ -3,9 +3,6 @@ extends Control
 
 @onready var resume: Button = $VBoxContainer/VBoxContainer/Resume
 @onready var current_level_label: Label = $CurrentLevelLabel
-@onready var icon_clear: PanelContainer = $VBoxContainer/IconMargin/Icons/IconClear
-@onready var icon_ace: PanelContainer = $VBoxContainer/IconMargin/Icons/IconAce
-@onready var icon_full_clear: PanelContainer = $VBoxContainer/IconMargin/Icons/IconFullClear
 
 
 func _ready() -> void:
@@ -25,9 +22,6 @@ func toggle_menu(is_open: bool) -> void:
 		if is_open:
 			resume.grab_focus()
 			current_level_label.text = "Level " + str(Globals.current_group) + " - " + str(Globals.current_level)
-			icon_clear.visible = Storage.get_current_level_reward(1)
-			icon_ace.visible = Storage.get_current_level_reward(2)
-			icon_full_clear.visible = Storage.get_current_level_reward(3)
 
 
 func _input(event: InputEvent) -> void:
