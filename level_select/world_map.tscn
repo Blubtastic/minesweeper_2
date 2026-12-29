@@ -73,25 +73,42 @@ script = ExtResource("4_sjvwx")
 transform = Transform3D(1.6898233, 0, 0, 0, 1.6898593, 0, 0, 0, 1.6898233, 0, 0, 0)
 
 [node name="2P2" type="Node3D" parent="PlayerModel" unique_id=1575655396]
-transform = Transform3D(-0.9999961, 0, 0.0027783755, 0, 1, 0, -0.0027783755, 0, -0.9999961, 0.12990093, 0, -0.46150395)
-visible = false
 
 [node name="1P" parent="PlayerModel/2P2" unique_id=1344499569 instance=ExtResource("2_fchgy")]
-transform = Transform3D(-1.6896747, 0, 0.022407295, 0, 1.6898593, 0, -0.022407295, 0, -1.6896747, 1.6882716, 0, -0.55358696)
+transform = Transform3D(1.6898233, 0, 0, 0, 1.6898593, 0, 0, 0, 1.6898233, 1.6882715, 0, -0.18389702)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerModel/2P2/1P" unique_id=1533853424]
 transform = Transform3D(3.5177877, 0, 0, 0, 3.517788, 0, 0, 0, 3.5177877, 1.2285731e-08, 0.7045744, 0.046713974)
 mesh = SubResource("BoxMesh_sjvwx")
 
 [node name="2P" parent="PlayerModel/2P2" unique_id=1198179714 instance=ExtResource("2_fchgy")]
-transform = Transform3D(-1.6897283, 0, -0.017931422, 0, 1.6898593, 0, 0.017931422, 0, -1.6897283, -1.4418535, -1.9073486e-06, -0.1895771)
+transform = Transform3D(1.6898235, 0, 0, 0, 1.6898593, 0, 0, 0, 1.6898235, -1.4418535, -1.9073486e-06, -0.1895771)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerModel/2P2/2P" unique_id=996778889]
 transform = Transform3D(3.5177877, 0, 0, 0, 3.517788, 0, 0, 0, 3.5177877, 1.2285731e-08, 0.7045744, 0.046713974)
 mesh = SubResource("BoxMesh_1u1jw")
 
 [node name="SuperFast" type="CPUParticles3D" parent="PlayerModel" unique_id=1177039446]
-transform = Transform3D(1.6898233, 0, 0, 0, 1.6594572, 0.31910273, 0, -0.3190959, 1.6594218, 0, -0.83928776, 1.2319851)
+transform = Transform3D(1.6898233, 0, 0, 0, 1.6594571, 0.31908956, 0, -0.31909585, 1.6594243, -1.4978085, -0.83928776, 1.2319851)
+amount = 64
+lifetime = 0.09999999999999999
+randomness = 1.0
+lifetime_randomness = 1.0
+mesh = SubResource("SphereMesh_w1hta")
+emission_shape = 3
+emission_box_extents = Vector3(0.7, 0.1, 0.1)
+direction = Vector3(0, 0, 1)
+spread = 7.0
+flatness = 0.79
+gravity = Vector3(0, -500, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+scale_amount_min = 0.8
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_sjvwx")
+
+[node name="SuperFast2" type="CPUParticles3D" parent="PlayerModel" unique_id=102899723]
+transform = Transform3D(1.6898233, 0, 0, 0, 1.6594571, 0.31908956, 0, -0.31909585, 1.6594243, 1.5753183, -0.83928776, 1.2319851)
 amount = 64
 lifetime = 0.09999999999999999
 randomness = 1.0
