@@ -124,7 +124,6 @@ spot_angle_attenuation = 1e-05
 [node name="SpotLight3DLeft" type="SpotLight3D" parent="Environment" unique_id=2069966545]
 transform = Transform3D(-0.8979619, -0.13865134, -0.41766042, -0.11969718, -0.83633816, 0.53498703, -0.42348203, 0.53039074, 0.7344036, -1.512907, 3.583141, 1.4291188)
 light_color = Color(1, 1, 0.890196, 1)
-light_energy = 1.87
 light_bake_mode = 1
 spot_range = 7.77803
 spot_attenuation = -0.2
@@ -146,7 +145,7 @@ script = ExtResource("3_w3hll")
 
 [node name="SpotLight3D1P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=1421636735]
 transform = Transform3D(0.9847494, 0.17296861, -0.01872573, -0.031582188, 0.28356528, 0.95843273, 0.17108876, -0.94322455, 0.28470343, 0.26879138, -0.12435317, -1.0932966)
-visible = false
+light_energy = 0.0
 light_specular = 7.0
 shadow_enabled = true
 spot_range = 3.54
@@ -156,7 +155,7 @@ spot_angle_attenuation = 0.0507657
 
 [node name="SpotLight3D2P" type="SpotLight3D" parent="Environment/PlayerSpotlights" unique_id=2004582750]
 transform = Transform3D(0.9926129, -0.11952468, 0.020820376, 0, 0.17160897, 0.9851652, -0.12132452, -0.97788763, 0.17034128, 2.4876776, -0.12435317, -1.674647)
-visible = false
+light_energy = 0.0
 light_specular = 7.0
 shadow_enabled = true
 spot_range = 3.54

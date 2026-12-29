@@ -9,7 +9,7 @@ const WORLD_MAP = preload("uid://dec4vccolfnnv")
 @onready var single_player: Button = $MarginContainer/VBoxContainer2/SinglePlayer
 @onready var co_op: Button = $MarginContainer/VBoxContainer2/CoOp
 @onready var settings: CutoutButton = $MarginContainer/VBoxContainer2/Settings
-var active_button := 1
+var active_button := 0
 
 
 func _ready() -> void:
