@@ -55,7 +55,10 @@ transform = Transform3D(0.9988294, -0.03726454, 0.03083975, -0.0018545231, 0.607
 fov = 42.0
 
 [node name="Snow" parent="Camera3D" unique_id=546563478 instance=ExtResource("2_iph2q")]
-transform = Transform3D(0.9988295, -0.0018545385, -0.048335254, -0.043642193, 0.3963609, -0.9170567, 0.020858936, 0.91809237, 0.39581656, 0.45130157, -6.204067, -34.591568)
+transform = Transform3D(0.9988295, -0.0018545417, -0.048335258, -0.043642197, 0.39636093, -0.9170568, 0.020858936, 0.9180924, 0.3958166, 0.22183609, -8.474846, -29.903595)
+
+[node name="Snow2" parent="Camera3D" unique_id=290368184 instance=ExtResource("2_iph2q")]
+transform = Transform3D(0.9988295, -0.001854552, -0.048335284, -0.04364223, 0.396361, -0.91705745, 0.020858936, 0.9180925, 0.39581686, 0.7214775, -6.716362, -43.96132)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1531466726]
 environment = SubResource("Environment_w1hta")
