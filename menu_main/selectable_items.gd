@@ -2,7 +2,7 @@ extends Node3D
 
 @export var left_range: = [-1.346, -0.905]
 @export var right_range: = [-1.402, -0.947]
-@export var bottom_range: = [-1.24, -1.16]
+@export var bottom_range: = [-1.255, -1.129]
 var left_target: float = left_range[0]
 var right_target: float = right_range[0]
 var bottom_target: float = bottom_range[0]
@@ -10,7 +10,6 @@ var bottom_target: float = bottom_range[0]
 @onready var left_group: Node3D = $Left
 @onready var right_group: Node3D = $Right
 @onready var bottom_group: Node3D = $Bottom
-
 
 var animation_speed: = 10
 

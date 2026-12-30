@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://djo5f2ggqxdt3" path="res://menu_main/menu_main.gd" id="1_yigw5"]
 [ext_resource type="PackedScene" uid="uid://biv38ja3npifj" path="res://menu_main/logo_minedriver.blend" id="2_604no"]
 [ext_resource type="PackedScene" uid="uid://kll47d13opx8" path="res://moving_chunk/forest_chunk_optimized.blend" id="3_bj7it"]
-[ext_resource type="Script" uid="uid://4gsru6p6ndgk" path="res://menu_main/player_spotlights.gd" id="3_w3hll"]
+[ext_resource type="Script" uid="uid://4gsru6p6ndgk" path="res://menu_main/selectable_items.gd" id="3_w3hll"]
 [ext_resource type="PackedScene" uid="uid://62fr2rhqfdeo" path="res://shared/particles/snow.tscn" id="4_v5f0t"]
 [ext_resource type="PackedScene" uid="uid://drynt1383xlht" path="res://player/particles/player_trail.tscn" id="5_h4t8p"]
 [ext_resource type="PackedScene" uid="uid://6vgydb5dyp6p" path="res://main/assets/fence_post.blend" id="5_r0op6"]
@@ -114,6 +114,20 @@ material = SubResource("StandardMaterial3D_cnh0y")
 radius = 0.05
 height = 0.1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_778wx"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8d1k"]
+material = SubResource("StandardMaterial3D_778wx")
+size = Vector3(0.24, 0.01, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edioh"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ntbbr"]
+material = SubResource("StandardMaterial3D_edioh")
+size = Vector3(0.24, 0.01, 0.4)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_rmr83"]
 size = Vector3(1.5, 0.79707, 1.5)
 
@@ -132,7 +146,7 @@ version_number = "0.0.71"
 environment = SubResource("Environment_rmr83")
 
 [node name="Sun" type="DirectionalLight3D" parent="Environment" unique_id=252903075]
-transform = Transform3D(-0.14777192, 0.9890059, 0.0055450303, -0.013492661, 0.0035901214, -0.99990255, -0.9889289, -0.14783241, 0.012813809, -3.1537516, 0, 4.893396)
+transform = Transform3D(-0.14777192, 0.9890059, 0.0055450303, -0.01349266, 0.0035901214, -0.99990255, -0.98892885, -0.14783241, 0.012813809, -3.1537516, 0, 4.893396)
 light_color = Color(0.999999, 0.997401, 0.807223, 1)
 light_energy = 0.5
 light_specular = 2.0
@@ -170,86 +184,85 @@ spot_attenuation = -0.2
 spot_angle = 54.8844
 spot_angle_attenuation = 0.406127
 
-[node name="PlayerHighlights" type="Node3D" parent="Environment" unique_id=239187686]
+[node name="SelectableItems" type="Node3D" parent="Environment" unique_id=239187686]
 script = ExtResource("3_w3hll")
+left_range = [-1.349, -0.919]
+right_range = [-1.426, -0.947]
+bottom_range = [-1.25, -1.133]
 
-[node name="SpotLight3D1P" type="SpotLight3D" parent="Environment/PlayerHighlights" unique_id=1421636735]
-transform = Transform3D(0.9757023, 0.21809278, 0.020989427, -0.023918482, 0.0107987095, 0.9996556, 0.21779102, -0.9758683, 0.015752776, 0.4356507, 0.28704116, -1.341319)
-visible = false
-light_energy = 0.0
-light_size = 0.35
-light_specular = 16.0
-shadow_enabled = true
-spot_range = 1.4202993
-spot_attenuation = -10.0
-spot_angle = 35.96
-spot_angle_attenuation = 0.0507657
+[node name="Left" type="Node3D" parent="Environment/SelectableItems" unique_id=621299895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3561823, -0.8695054, -1.3238204)
+metadata/_edit_group_ = true
 
-[node name="SpotLight3D2P" type="SpotLight3D" parent="Environment/PlayerHighlights" unique_id=2004582750]
-transform = Transform3D(0.9926129, -0.11952468, 0.020820376, 0, 0.17160897, 0.9851652, -0.12132452, -0.97788763, 0.17034128, 2.4876776, -0.12435317, -1.674647)
-visible = false
-light_energy = 0.0
-light_specular = 7.0
-shadow_enabled = true
-spot_range = 3.54
-spot_attenuation = 10.0
-spot_angle = 35.96
-spot_angle_attenuation = 0.0507657
-
-[node name="SpotLight3D2Settings" type="SpotLight3D" parent="Environment/PlayerHighlights" unique_id=1007589355]
-transform = Transform3D(0.88284665, 0.40368333, 0.24004485, -0.06706178, -0.39751428, 0.9151421, 0.46484888, -0.824028, -0.32387245, 1.7848626, -0.12435317, -1.5018303)
-visible = false
-light_energy = 0.0
-light_specular = 7.0
-shadow_enabled = true
-spot_range = 3.54
-spot_attenuation = 10.0
-spot_angle = 15.7
-spot_angle_attenuation = 0.6597531
-
-[node name="Left" type="Node3D" parent="Environment/PlayerHighlights" unique_id=621299895]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3561823, -0.9045426, -1.3238204)
-
-[node name="Eye1" type="MeshInstance3D" parent="Environment/PlayerHighlights/Left" unique_id=536008585]
+[node name="Eye1" type="MeshInstance3D" parent="Environment/SelectableItems/Left" unique_id=536008585]
 transform = Transform3D(0.3465225, -0.018061861, 3.1023582e-08, 0.018061861, 0.34652272, -3.8779477e-09, -1.3443552e-07, -1.7146953e-09, 0.34699288, 0.24052528, 0.023856878, 0.30354524)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="Eye2" type="MeshInstance3D" parent="Environment/PlayerHighlights/Left" unique_id=879512003]
+[node name="Eye2" type="MeshInstance3D" parent="Environment/SelectableItems/Left" unique_id=879512003]
 transform = Transform3D(0.3381744, -0.017626733, 3.027619e-08, 0.01762673, 0.3381746, -3.784524e-09, -1.3119683e-07, -1.6733864e-09, 0.33863345, 0.3390229, 0.03977394, 0.10878348)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="PlayerModel1" parent="Environment/PlayerHighlights/Left" unique_id=821829841 instance=ExtResource("13_ri56e")]
+[node name="PlayerModel1" parent="Environment/SelectableItems/Left" unique_id=821829841 instance=ExtResource("13_ri56e")]
 transform = Transform3D(-0.1518403, -0.007914399, -0.25201425, -0.015320545, 0.2939295, 4.656613e-10, 0.25167263, 0.013117976, -0.15204643, -0.0016283691, -0.052457392, 0.025916815)
 
-[node name="Right" type="Node3D" parent="Environment/PlayerHighlights" unique_id=794333703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.616268, -0.9469878, -1.8129473)
+[node name="Right" type="Node3D" parent="Environment/SelectableItems" unique_id=794333703]
+transform = Transform3D(0.9935512, 0, 0.11338481, 0, 1, 0, -0.11338481, 0, 0.9935512, 2.5639017, -0.8676945, -1.9799577)
+metadata/_edit_group_ = true
 
-[node name="Eye3" type="MeshInstance3D" parent="Environment/PlayerHighlights/Right" unique_id=469226611]
+[node name="P1" type="Node3D" parent="Environment/SelectableItems/Right" unique_id=198239692]
+transform = Transform3D(0.9986797, 0.005891551, -0.051030796, -4.656613e-10, 0.9934014, 0.114689074, 0.051369764, -0.11453765, 0.9920898, -0.00043911074, -0.07404047, 0.008536752)
+metadata/_edit_group_ = true
+
+[node name="Eye3" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P1" unique_id=469226611]
 transform = Transform3D(0.3465225, -0.018061861, 3.1023582e-08, 0.018061861, 0.34652272, -3.8779477e-09, -1.3443552e-07, -1.7146953e-09, 0.34699288, -0.35199976, 0.016621172, 0.19982016)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="Eye4" type="MeshInstance3D" parent="Environment/PlayerHighlights/Right" unique_id=1185427698]
+[node name="Eye4" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P1" unique_id=1185427698]
 transform = Transform3D(0.3381744, -0.017626733, 3.027619e-08, 0.01762673, 0.3381746, -3.784524e-09, -1.3119683e-07, -1.6733864e-09, 0.33863345, -0.20670986, 0.048026443, 0.3581971)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="PlayerModel2" parent="Environment/PlayerHighlights/Right" unique_id=342861743 instance=ExtResource("13_ri56e")]
+[node name="PlayerModel2" parent="Environment/SelectableItems/Right/P1" unique_id=342861743 instance=ExtResource("13_ri56e")]
 transform = Transform3D(-0.19963294, -0.017332971, 0.21558195, -0.018038506, 0.29369408, 0.0069092456, -0.21552405, -0.0085260635, -0.20026483, -0.029910088, -0.033937037, 0.05258751)
 
-[node name="Bottom" type="Node3D" parent="Environment/PlayerHighlights" unique_id=589289405]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4788294, -1.160111, -1.2764946)
+[node name="Blue" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P1" unique_id=979838967]
+transform = Transform3D(0.693272, -0.18773752, -0.6957936, 0.05482675, 0.9764152, -0.20882595, 0.7185876, 0.1066251, 0.687214, -0.06142228, 0.18239135, 0.0742506)
+mesh = SubResource("BoxMesh_x8d1k")
 
-[node name="Eye5" type="MeshInstance3D" parent="Environment/PlayerHighlights/Bottom" unique_id=602766689]
+[node name="P2" type="Node3D" parent="Environment/SelectableItems/Right" unique_id=1556837536]
+transform = Transform3D(0.9898798, 0.12718159, 0.062951535, -0.11609125, 0.9808787, -0.15620466, -0.081614174, 0.14731571, 0.98571664, 0.36655834, -0.013101105, 0.34922415)
+metadata/_edit_group_ = true
+
+[node name="Eye3" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P2" unique_id=1513689640]
+transform = Transform3D(0.3465225, -0.018061861, 3.1023582e-08, 0.018061861, 0.34652272, -3.8779477e-09, -1.3443552e-07, -1.7146953e-09, 0.34699288, -0.35199976, 0.016621172, 0.19982016)
+mesh = SubResource("SphereMesh_x8d1k")
+
+[node name="Eye4" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P2" unique_id=1612815798]
+transform = Transform3D(0.3381744, -0.017626733, 3.027619e-08, 0.01762673, 0.3381746, -3.784524e-09, -1.3119683e-07, -1.6733864e-09, 0.33863345, -0.20670986, 0.048026443, 0.3581971)
+mesh = SubResource("SphereMesh_x8d1k")
+
+[node name="PlayerModel2" parent="Environment/SelectableItems/Right/P2" unique_id=477287136 instance=ExtResource("13_ri56e")]
+transform = Transform3D(-0.19963294, -0.017332971, 0.21558195, -0.018038506, 0.29369408, 0.0069092456, -0.21552405, -0.0085260635, -0.20026483, -0.029910088, -0.033937037, 0.05258751)
+
+[node name="Red" type="MeshInstance3D" parent="Environment/SelectableItems/Right/P2" unique_id=1169730262]
+transform = Transform3D(0.68694127, -0.18028314, -0.7039972, 0.07056829, 0.9807124, -0.18228656, 0.7232795, 0.075540125, 0.6864131, -0.065814, 0.17679895, 0.07047983)
+mesh = SubResource("BoxMesh_ntbbr")
+
+[node name="Bottom" type="Node3D" parent="Environment/SelectableItems" unique_id=589289405]
+transform = Transform3D(1.5652696, 0, 0, 0, 1.5609778, 0.11583231, 0, -0.11583231, 1.5609778, 1.4788294, -1.1334605, -1.2764946)
+metadata/_edit_group_ = true
+
+[node name="Eye5" type="MeshInstance3D" parent="Environment/SelectableItems/Bottom" unique_id=602766689]
 transform = Transform3D(0.24852438, -0.012953886, 2.2249974e-08, 0.012953886, 0.24852455, -2.7812468e-09, -9.641656e-08, -1.2297717e-09, 0.24886174, -0.061270237, 0.0014263391, -0.0145869255)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="Eye6" type="MeshInstance3D" parent="Environment/PlayerHighlights/Bottom" unique_id=1859228779]
+[node name="Eye6" type="MeshInstance3D" parent="Environment/SelectableItems/Bottom" unique_id=1859228779]
 transform = Transform3D(0.2644387, -0.013783392, 2.3674756e-08, 0.01378339, 0.26443887, -2.9593445e-09, -1.0259061e-07, -1.3085205e-09, 0.26479766, 0.095906496, -0.0032125711, 0.032724142)
 mesh = SubResource("SphereMesh_x8d1k")
 
-[node name="Cogwheel" parent="Environment/PlayerHighlights/Bottom" unique_id=19073353 instance=ExtResource("20_f5s2h")]
+[node name="Cogwheel" parent="Environment/SelectableItems/Bottom" unique_id=19073353 instance=ExtResource("20_f5s2h")]
 transform = Transform3D(0.13087136, 0.0004862119, 0.042982507, 0.01197369, 0.1318771, -0.03794876, -0.04128394, 0.039789956, 0.12524952, 0.0128980875, -0.002260685, 0.016820312)
 
-[node name="Smiley" parent="Environment/PlayerHighlights/Bottom/Cogwheel" unique_id=659191366 instance=ExtResource("21_x8d1k")]
+[node name="Smiley" parent="Environment/SelectableItems/Bottom/Cogwheel" unique_id=659191366 instance=ExtResource("21_x8d1k")]
 transform = Transform3D(1.2238014, 0.9164723, -0.11804522, 0.16553904, -0.024713278, 1.5243163, 0.90909505, -1.2292352, -0.11865634, 0.0047807693, -0.06449509, -0.00019741058)
 
 [node name="LogoMinedriver" parent="." unique_id=82306354 instance=ExtResource("2_604no")]
@@ -603,10 +616,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0245447, -0.5767026, -0.001
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086, 0, 0)
 
 [node name="FrontMineClearer" parent="Powerups" unique_id=2052771200 instance=ExtResource("14_1xi1x")]
-transform = Transform3D(-0.28728783, -0.03197113, -0.08394504, 0.0232355, 0.24527113, -0.1729332, 0.08676972, -0.17153299, -0.23162594, 3.3303354, -1.4033921, -2.3169167)
+transform = Transform3D(-0.19436945, -0.11985639, -0.19610763, 0.0232355, 0.24527113, -0.1729332, 0.22865647, -0.12680756, -0.1491279, 1.9999114, -1.4033921, -2.9454734)
 
 [node name="bomb" parent="Powerups" unique_id=2058762321 instance=ExtResource("15_nge46")]
-transform = Transform3D(0.087936446, 0.048277747, -0.10266806, 0.000523502, 0.12972331, 0.061448503, 0.11345123, -0.03801889, 0.0792947, 0.036700763, -1.0679498, -2.2858214)
+transform = Transform3D(0.11727738, 0.06438613, -0.13692436, 0.000698174, 0.17300686, 0.08195145, 0.15130544, -0.050704297, 0.105752215, -0.04895576, -1.061448, -2.428162)
 
 [node name="MousePointer" parent="Powerups" unique_id=51948778 instance=ExtResource("18_3py1y")]
 transform = Transform3D(0.04945068, 0.26332906, -0.041874394, -0.14141102, -0.010204961, -0.23117043, -0.22604999, 0.06398985, 0.13545395, -1.8114637, -0.7375684, -1.8533528)
